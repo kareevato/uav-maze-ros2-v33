@@ -1,0 +1,68 @@
+
+planner_node:
+  ros__parameters:
+    algorithm: "D"
+    safe_margin: 0.6
+    occupied_threshold: 65
+    unknown_cost: 2.0
+    soft_band: 0.3
+    soft_penalty: 2.0
+    smoothing_extra: 0.1
+    smoothing: "until_stable"
+    planning_resolution: 0.1
+    map_topic: "/map"
+    map_frame: "map"
+    base_frame: "base_link"
+    min_replan_interval: 1.0
+
+mission_node:
+  ros__parameters:
+    route_dx: [5.2, 5.5, 5.5, 5.5, 5.0]
+    route_dy: [-1.4, -0.4, 0.5, 1.4, 0.8]
+    offset_sign: -1.0
+    route_frame: "enu"
+    takeoff_altitude: 1.0
+    map_frame: "map"
+    base_frame: "base_link"
+    max_speed: 0.7
+    min_speed: 0.1
+    approach_gain: 0.8
+    lookahead: 0.5
+    turn_slowdown_dist: 1.2
+    turn_min_factor: 0.3
+    max_accel: 0.6
+    clearance_slow: 0.9
+    clearance_critical: 0.4
+    goal_tolerance: 0.2
+    hold_time: 1.0
+    front_stop_distance: 0.45
+    control_rate: 20.0
+    ready_timeout: 180.0
+    takeoff_timeout: 40.0
+    plan_timeout: 15.0
+    point_timeout: 400.0
+    mission_timeout: 1800.0
+    landing_timeout: 40.0
+    ap_prefix: "/ap/v1"
+    cmd_frame: "map"
+
+safety_monitor_node:
+  ros__parameters:
+    scan_topic: "/scan"
+    map_topic: "/map"
+    map_frame: "map"
+    base_frame: "base_link"
+    sector_count: 12
+    scan_timeout: 3.0
+    map_timeout: 5.0
+    pose_timeout: 1.0
+
+logger_node:
+  ros__parameters:
+    output_dir: "~/uav_runs"
+    studied_parameter: "max_speed"
+    safe_margin: 0.6
+    scan_topic: "/scan"
+    map_topic: "/map"
+    map_frame: "map"
+    base_frame: "base_link"
